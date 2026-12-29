@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo de la persona · Yo hago la fila</title>
+<meta name="description" content="Mande el audio de María, oiga la llamada y escoja la hora de la cita.">
+<meta name="theme-color" content="#08090c">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css"><link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+<div class="luz"></div>
+<div class="mesa capa">
+  <header class="barra">
+    <a class="marca" href="index.html" style="margin:0"><img src="img/logo.svg" alt="">Yo hago la fila</a>
+    <span class="titulo">Demo de la persona</span>
+    <div class="der">
+      <button class="boton chico linea" id="saltar" aria-label="Adelantar" hidden><svg class="i"><use href="img/iconos.svg#salta"/></svg><span>Adelantar</span></button>
+      <button class="redondo" id="son" aria-label="Quitar el sonido"><svg class="i"><use href="img/iconos.svg#son"/></svg></button>
+      <button class="redondo" id="otra" aria-label="Empezar de nuevo"><svg class="i"><use href="img/iconos.svg#repite"/></svg></button>
+    </div>
+  </header>
+  <main class="escenario">
+    <section class="cel" aria-label="Celular"><div class="pantalla">
+      <div class="contacto"><img src="img/favicon.svg" alt=""><div><b>Yo hago la fila</b><span id="linea">en línea</span></div></div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="redacta"><p id="redacta">Toque el micrófono</p><button class="micro" id="micro" aria-label="Mandar el audio"><svg class="i"><use href="img/iconos.svg#mic"/></svg></button></div>
+    </div></section>
+    <section class="llamada" aria-label="La llamada">
+      <div class="quienes"><div><h1 id="titulo">La llamada empieza en el celular</h1><p id="estado">Todavía no se ha llamado a nadie</p></div><div><div class="cuenta num" id="reloj">00:00</div><span>tiempo en la línea</span></div></div>
+      <div class="hilo"><canvas id="hilo" aria-hidden="true"></canvas><div class="flota" id="flota"><div class="teclado vidrio"></div></div></div>
+      <div class="subtitulo"><b id="habla"></b><p id="texto"></p></div>
+      <div><ol class="ruta" id="ruta"><li>Audio</li><li>Permiso</li><li>Marca</li><li>Espera</li><li>Habla</li><li>Pregunta</li><li>Resultado</li></ol><p class="explica" id="explica"></p></div>
+      <div class="fin vidrio" id="fin"></div>
+    </section>
+  </main>
+</div>
+<script type="module" src="js/persona.js"></script>
+</body></html>

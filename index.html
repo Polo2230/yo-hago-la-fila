@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yo hago la fila</title>
+<meta name="description" content="Mande un audio. La IA llama a su EPS o a su banco, aguanta la música de espera y vuelve por WhatsApp con la cita.">
+<meta name="theme-color" content="#08090c">
+<meta property="og:title" content="Cuelgue. Yo hago la fila.">
+<meta property="og:description" content="Mande un audio. La IA llama, espera en la línea y vuelve con la cita.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<div class="luz"></div>
+<canvas id="escena" aria-hidden="true"></canvas>
+
+<nav class="nav vidrio">
+  <a class="marca" href="#arriba"><img src="img/logo.svg" alt="">Yo hago la fila</a>
+  <a href="#paso-a-paso">Paso a paso</a>
+  <a href="#reglas">Reglas</a>
+  <a href="#precio">Precio</a>
+  <a class="boton chico" href="#demos">Ver las demos</a>
+</nav>
+
+<main id="arriba">
+<header class="capa portada ancho">
+  <h1>Cuelgue.<br>Yo hago la fila.</h1>
+  <p>Mande un audio con lo que necesita. La inteligencia artificial llama a su EPS o a su banco, aguanta la música de espera y vuelve por WhatsApp con la cita.</p>
+  <div class="acciones">
+    <button class="boton" id="lanzar"><svg class="i"><use href="img/iconos.svg#play"/></svg><span>Mandar el audio de María</span></button>
+    <a class="boton linea" href="#demos">Ver las demos</a>
+  </div>
+  <small id="pista">Suena al tocarlo. Mientras la IA llama, usted siga leyendo.</small>
+</header>
+
+<section class="capa fijo" id="espera" aria-label="Lo que se oye en la espera"><div>
+  <div class="frase alta"><p class="grande">Para pedir una cita, marque dos.</p></div>
+  <div class="frase baja"><p class="grande">Todos nuestros asesores están ocupados.</p></div>
+  <div class="frase alta"><p class="grande">Su llamada es muy importante para nosotros.</p></div>
+  <div class="frase alta"><p class="grande">Todo eso lo oye la IA.</p></div>
+  <div class="frase baja"><p class="grande">Usted siga con su día.</p></div>
+</div></section>
+
+<div class="opaco">
+<section class="bloque ancho" id="paso-a-paso">
+  <div class="cabeza">
+    <h2>La cita de María, minuto a minuto</h2>
+    <p>Así se ve un trámite completo con la EPS Modelo, desde el audio hasta el número de confirmación.</p>
+  </div>
+  <div class="reparto">
+    <canvas id="reparto" role="img" aria-label="Cable que representa la llamada de 41 minutos: 37 enrollado en la espera y 4 tenso en la conversación"></canvas>
+    <ul><li><b>20 segundos</b>puso María</li><li><b>37 minutos</b>de música de espera</li><li><b>4 minutos</b>de conversación</li></ul>
+  </div>
+
+  <ol class="pasos">
+    <canvas id="hilo" aria-hidden="true"></canvas>
+    <li class="paso">
+      <div><time>8:02 a. m.</time><h3>María manda un audio</h3><p>Lo dice como se lo diría a un hijo: qué cita necesita y qué días puede. Escribe por el WhatsApp de siempre, sin bajar nada.</p>
+      <div class="quien"><span><b>María</b> habla 8 segundos</span></div></div>
+      <figure><div class="globo mio nota" data-nota="maria_nota" data-seg="8"><button aria-label="Oír el audio de María"><svg class="i"><use href="img/iconos.svg#play"/></svg></button><div class="ondas"></div><span class="num">0:08</span></div></figure>
+    </li>
+    <li class="paso">
+      <div><time>8:02 a. m.</time><h3>La IA repite lo que entendió y pide permiso</h3><p>Sin un sí, no llama a nadie. Ese permiso queda guardado con la hora, y se puede quitar cuando quiera.</p>
+      <div class="quien"><span><b>María</b> responde sí</span></div></div>
+      <figure><div class="globo">Cita con dermatología en la EPS Modelo, jueves o viernes, ojalá en la mañana. ¿Me autoriza a llamar en su nombre?</div><div class="globo mio">Sí, llame</div></figure>
+    </li>
+    <li class="paso">
+      <div><time>8:03 a. m.</time><h3>Marca y pasa el menú</h3><p>Oye cada opción completa y escoge la correcta. Si la línea cambia el menú, vuelve a escuchar y busca el camino.</p>
+      <div class="quien"><span><b>La IA</b> marca 2</span></div></div>
+      <figure><div class="teclado" aria-label="Teclado con el 2 marcado"><span>1</span><span class="on">2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div></figure>
+    </li>
+    <li class="paso larga">
+      <div><time>De 8:04 a 8:41 a. m.</time><h3>Aguanta 37 minutos de música</h3><p>María lleva al niño al colegio y abre el negocio. Si la llamada se cae, la IA vuelve a marcar y empieza otra vez.</p>
+      <div class="quien"><span><b>La IA</b> espera 37 minutos</span><span><b>María</b> hace lo suyo</span></div></div>
+      <figure><ul class="eco"><li style="--o:1">Todos nuestros asesores están ocupados.</li><li style="--o:.6">Su llamada es muy importante para nosotros.</li><li style="--o:.36">Por favor, permanezca en la línea.</li><li style="--o:.2">Todos nuestros asesores están ocupados.</li><li style="--o:.1">Su llamada es muy importante para nosotros.</li></ul>
+      <button class="oir" data-son="musica" data-max="9"><svg class="i"><use href="img/iconos.svg#play"/></svg><span>Oír lo que María se ahorró</span></button></figure>
+    </li>
+    <li class="paso">
+      <div><time>8:41 a. m.</time><h3>Contesta una persona y la IA se presenta</h3><p>Dice de entrada que es una inteligencia artificial, de parte de quién llama y qué necesita.</p>
+      <div class="quien"><span><b>La IA</b> habla con Marcela, de la EPS</span></div></div>
+      <figure><p class="dicho">“Soy un asistente de inteligencia artificial y llamo de parte de María Restrepo, con su autorización.”</p><button class="oir" data-son="a_presenta"><svg class="i"><use href="img/iconos.svg#play"/></svg><span>Oír la presentación</span></button></figure>
+    </li>
+    <li class="paso">
+      <div><time>8:43 a. m.</time><h3>Le pregunta antes de aceptar</h3><p>A María le llega un mensaje con las dos horas que ofrece la EPS. Marcela espera en la línea mientras ella escoge.</p>
+      <div class="quien"><span><b>María</b> toca una opción</span></div></div>
+      <figure><div class="globo">Hay jueves 14 a las 10:20 a. m. o viernes 15 a las 3:00 p. m. ¿Cuál le sirve?<div class="opciones"><span class="boton chico">Jueves 10:20</span><span class="boton chico linea">Viernes 3:00</span></div></div></figure>
+    </li>
+    <li class="paso">
+      <div><time>8:44 a. m.</time><h3>Vuelve con la cita y la prueba</h3><p>Fecha, sede, número de confirmación y qué llevar. La grabación queda disponible por si la EPS dice que esa cita no existe.</p>
+      <div class="quien"><span><b>Total de María</b> 20 segundos</span></div></div>
+      <figure><div class="ficha vidrio"><h3><svg class="i"><use href="img/iconos.svg#si"/></svg>Cita confirmada</h3><dl><div><dt>Dermatología</dt><dd>Jueves 14 de enero, 10:20 a. m.</dd></div><div><dt>Número de confirmación</dt><dd class="num">550147</dd></div><div><dt>Para llevar</dt><dd>La orden del médico</dd></div></dl></div></figure>
+    </li>
+  </ol>
+</section>
+
+<section class="bloque ancho" id="demos" style="padding-top:2rem">
+  <div class="cabeza"><h2>Dos demos para probar ya</h2><p>La primera se vive desde el celular de quien pide la cita. La segunda, desde la empresa que le regala el servicio a su gente.</p></div>
+  <div class="demos">
+    <a class="demo" href="persona.html"><div class="vista"><canvas id="v1"></canvas><div class="reloj num" id="v1r">00:00</div><p class="pie-vista" id="v1t">Marcando a la EPS Modelo</p></div>
+      <div class="texto"><h3>Póngase en el lugar de María</h3><p>Mande el audio, oiga la llamada con voces y escoja la hora. También está la de Julián, que quiere cancelar el internet y le ofrecen un descuento.</p><span class="ir">Abrir la demo de la persona<svg class="i"><use href="img/iconos.svg#flecha"/></svg></span></div></a>
+    <a class="demo" href="empresa.html"><div class="vista"><canvas id="v2"></canvas></div>
+      <div class="texto"><h3>Un día entero en una empresa</h3><p>Una empresa de 220 personas, de 7 a 5, con todas las llamadas que su gente no tuvo que hacer. Incluye la cuenta para ver si le sale a la suya.</p><span class="ir">Abrir la demo de la empresa<svg class="i"><use href="img/iconos.svg#flecha"/></svg></span></div></a>
+  </div>
+</section>
+
+<section class="bloque ancho">
+  <div class="cabeza"><h2>Pídalo con sus palabras</h2></div>
+  <ul class="pedidos">
+    <li><q>Pídale a mi mamá el cardiólogo, que no sea un lunes.</q><p>Llama a la EPS. Vuelve con fecha, sede y número de confirmación.</p></li>
+    <li><q>Pregunte si ya salió la autorización de la resonancia.</q><p>Llama a la EPS. Vuelve con el estado y qué falta para que salga.</p></li>
+    <li><q>Cancele el internet y no se deje convencer.</q><p>Llama al operador. Vuelve con el número de radicado.</p></li>
+    <li><q>Averigüe por qué me cobraron dos veces la tarjeta.</q><p>Llama al banco. Si le piden una clave, corta y le avisa.</p></li>
+    <li><q>Que me manden el paz y salvo del crédito.</q><p>Llama a la entidad. Vuelve con el documento o con la fecha en que llega.</p></li>
+  </ul>
+</section>
+
+<section class="bloque ancho">
+  <div class="dato num">31.512</div>
+  <p>reclamos sumaban cuatro EPS en el seguimiento de la Supersalud con corte al 10 de julio de 2026, cuando les exigió un plan para agilizar las citas.</p>
+  <p class="fuente">Nueva EPS, Salud Total, Sanitas y EPS Sura. Fuente: Supersalud, citada por <a href="https://www.infobae.com/colombia/2026/07/13/supersalud-les-hizo-fuerte-exigencia-a-la-nueva-eps-salud-total-sanitas-y-eps-sura-por-demoras-en-la-asignacion-de-citas-medicas/">Infobae</a>.</p>
+</section>
+
+<section class="bloque ancho dos" id="reglas">
+  <div><h2>Las reglas de la llamada</h2></div>
+  <ol class="reglas">
+    <li><h3>Siempre dice que es una IA</h3><p>Lo dice en la primera frase, junto con el nombre de quien la autorizó.</p></li>
+    <li><h3>Nada se acepta sin usted</h3><p>Citas, descuentos, cambios de plan: primero le llega la pregunta a su celular.</p></li>
+    <li><h3>Nunca pide ni dice claves</h3><p>Si la entidad exige una clave o un código del banco, corta la llamada y le explica por qué.</p></li>
+    <li><h3>Si lo necesitan a usted, lo conecta</h3><p>Cuando el asesor pide hablar con el titular, la IA le timbra. Usted entra a la llamada cuando ya contestaron.</p></li>
+    <li><h3>La grabación es suya</h3><p>Puede oírla, guardarla como prueba o borrarla. Los datos de salud solo se usan para el trámite que usted pidió.</p></li>
+  </ol>
+</section>
+
+<section class="bloque ancho" id="precio">
+  <div class="cabeza"><h2>Se cobra cuando el trámite sale</h2><p>Precios propuestos para el piloto.</p></div>
+  <div class="precios">
+    <div class="precio"><h3>Para una persona</h3><b class="num">$9.900</b><p>Por trámite logrado. Si la IA no vuelve con la cita, el radicado o la respuesta, no se cobra.</p></div>
+    <div class="precio"><h3>Para una empresa</h3><b class="num">$4.000</b><p>Por empleado al mes. La empresa ve cuántas horas recuperó, sin ver quién llamó ni para qué.</p></div>
+  </div>
+</section>
+</div>
+
+<section class="capa final ancho" id="fin">
+  <h2>Usted ya hizo bastantes filas.</h2>
+  <div class="acciones"><a class="boton" href="persona.html">Probar como María</a><a class="boton linea" href="empresa.html">Ver el día de la empresa</a></div>
+</section>
+</main>
+
+<footer><div class="ancho"><p>Esto es una demostración. María, Julián, la EPS Modelo y Conecta Hogar son inventados, los tiempos son de ejemplo y las voces están hechas por computador. No se llama a nadie ni se guarda ningún dato.</p></div></footer>
+
+<aside class="vivo vidrio" id="vivo" aria-live="polite"></aside>
+<script type="module" src="js/portada.js"></script>
+</body>
+</html>
