@@ -7,7 +7,7 @@
 .mesa{height:100svh;min-height:44rem;display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);overflow:hidden}
 .escenario{display:grid;grid-template-columns:minmax(21rem,25rem) minmax(0,1fr);gap:clamp(1.5rem,4vw,4.5rem);padding:.4rem clamp(1.4rem,4vw,4rem) 1.8rem;min-height:0}
 .cel{min-height:0;border-radius:44px;padding:10px;background:linear-gradient(160deg,#3a4256,#11141c 30%,#0a0c12 70%,#2a3042);box-shadow:0 40px 120px -40px #000,0 0 90px -40px #3d66ff;display:flex}
-.pantalla{flex:1;border-radius:35px;overflow:hidden;background:#0b0e15;display:grid;grid-template-rows:auto 1fr auto;min-height:0}
+.pantalla{position:relative;flex:1;border-radius:35px;overflow:hidden;background:#0b0e15;display:grid;grid-template-rows:auto 1fr auto;min-height:0}
 .contacto{display:flex;align-items:center;gap:.8rem;padding:1.1rem 1.2rem .9rem;background:#121722;border-bottom:1px solid var(--filo)}
 .contacto img{width:2.7rem;height:2.7rem;border-radius:50%}
 .contacto b{display:block;font-weight:600;line-height:1.2}.contacto span{font-size:.92rem;color:var(--gris)}
@@ -58,12 +58,35 @@
 .duelo b{display:block;font-size:clamp(2.4rem,5.4vw,4.8rem);font-weight:500;font-stretch:112%;letter-spacing:-.055em;line-height:1}
 .duelo span{color:var(--gris);display:block;margin-top:.5rem;max-width:17rem}
 
+/* cuál llamada */
+.casos{display:flex;gap:2px;padding:3px;border-radius:99px;background:#ffffff0a;border:1px solid var(--filo);margin-left:.6rem}
+.casos button{border:0;background:none;border-radius:99px;min-height:2.4rem;padding:.3rem 1.05rem;color:var(--gris);font-size:.98rem;white-space:nowrap;transition:background .25s,color .25s}
+.casos button:hover{color:var(--texto)}.casos button[aria-pressed=true]{background:#ffffff1c;color:var(--texto);font-weight:560}
+/* la llamada le entra a María */
+.entra{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(1.6rem,9vh,5rem) 1.4rem 2rem;background:radial-gradient(110% 60% at 50% 0,#2c4bd0b8,transparent 75%),#0b0e15;animation:entra .5s var(--curva)}
+@keyframes entra{from{opacity:0;transform:scale(1.04)}}
+.entra img{width:5.4rem;height:5.4rem;border-radius:50%;margin-bottom:1.3rem}
+.entra[data-modo=timbra] img{animation:timbra 1.2s infinite}
+@keyframes timbra{0%,45%,100%{box-shadow:0 0 0 0 #8ea8ff80;rotate:0deg}8%,24%{rotate:-7deg}16%,32%{rotate:7deg}44%{box-shadow:0 0 0 22px #8ea8ff00}}
+.entra b{font-size:1.65rem;font-weight:560;letter-spacing:-.025em;line-height:1.15}
+.entra p{color:#c9d0de;margin-top:.45rem;max-width:17rem}.entra>#en3{font-size:1.25rem;margin-top:.8rem;color:var(--hielo);min-height:1.9rem}
+.anota{width:100%;margin-top:1.6rem;display:grid;gap:.5rem;text-align:left}.anota li{border-left:3px solid #8ea8ff;padding:.55rem .9rem;background:#ffffff0f;border-radius:4px 14px 14px 4px;font-weight:520;animation:sube .5s var(--curva) both}
+.en-ops{margin-top:auto;display:flex;flex-direction:column;gap:.7rem;width:100%}
+.entra[data-modo=timbra] .en-ops{flex-direction:row-reverse;justify-content:space-around}
+.tel{border:0;background:none;display:grid;justify-items:center;gap:.6rem;font-weight:560;padding:.3rem;min-width:6.5rem}
+.tel i{width:4.4rem;height:4.4rem;border-radius:50%;display:grid;place-items:center;transition:transform .3s var(--curva)}.tel:hover i{transform:scale(1.07)}
+.tel .i{width:1.9rem;height:1.9rem}.tel.si i{background:#1f9d63;color:#fff;box-shadow:0 0 0 7px #1f9d6333}.tel.no i{background:#d8433f;color:#fff}.tel.no .i{rotate:135deg}
+.chat .sello.mal{color:#ffb9a3;background:#ff7a4d1a;border-color:#ff8a6240}
+.chat .ficha.falta{border-color:#f2b45a73}.ficha.falta h3{color:#f7c67d}
+
 @media(max-width:900px){
  .mesa{min-height:0;height:100svh}
  .barra{padding:.4rem .9rem;min-height:3.4rem;gap:.6rem}.barra .boton.chico{font-size:.88rem;padding-inline:.85rem}.barra .titulo{display:none}
+ .barra:has(.casos){flex-wrap:wrap;row-gap:.35rem;padding-bottom:.55rem}.casos{order:3;width:100%;margin:0}.casos button{flex:1 1 auto;min-height:2.5rem;padding:.2rem .5rem;font-size:.95rem}
+ .entra{padding:1.3rem 1.1rem 1.1rem;justify-content:flex-start}.entra img{width:3.4rem;height:3.4rem;margin-bottom:.7rem}.entra b{font-size:1.3rem}.entra>#en3{margin-top:.3rem;font-size:1.05rem}.entra .anota{margin-top:.6rem;gap:.35rem}.anota li{padding:.35rem .8rem}.entra:not([data-modo=timbra]) img{display:none}.en-ops{gap:.5rem;padding-top:.8rem}.en-ops .boton{min-height:2.9rem}.tel i{width:3.9rem;height:3.9rem}
  .escenario{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0;padding:0}
  .cel{order:2;border-radius:0;padding:0;background:none;box-shadow:none;border-top:1px solid var(--filo)}
- .pantalla{border-radius:0}.contacto{display:none}
+ .pantalla{border-radius:0;grid-template-rows:minmax(0,1fr) auto}.contacto{display:none}
  .llamada{padding:0 1.1rem .9rem;grid-template-rows:auto 4.6rem auto}
  .quienes{padding-top:.2rem;align-items:center}.quienes h1{font-size:1.35rem}.quienes p{font-size:.98rem;margin-top:.2rem}
  .cuenta{font-size:3.1rem}.cuenta+span{display:none}
@@ -79,16 +102,16 @@
 .empresa .cabeza{margin:1.4rem auto 1.6rem;align-items:end}
 .empresa .cabeza h1{font-size:clamp(2.2rem,4vw,3.5rem);line-height:1}
 .tablero{border-radius:30px;padding:clamp(1rem,2.4vw,2rem);position:relative}
-.cifras{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:1.5rem;align-items:end;margin-bottom:1.4rem}
+.cifras{display:grid;grid-template-columns:2.5fr 1.15fr .85fr .7fr;gap:1.5rem;align-items:end;margin-bottom:1.4rem}
 .cifras dt{color:var(--gris);font-size:1rem;line-height:1.3}
 .cifras dd{font-size:clamp(1.8rem,3.4vw,2.9rem);font-weight:520;letter-spacing:-.045em;line-height:1.05}
-.cifras div:first-child dd{font-size:clamp(3rem,7.4vw,6.4rem);font-stretch:112%;line-height:.95}
+.cifras div:first-child dd{font-size:clamp(2.9rem,5.9vw,5.4rem);font-stretch:112%;line-height:.95}
 .cifras dd{margin-left:-.045em}
 .dia{position:relative;height:clamp(23rem,52vh,34rem)}
 .dia canvas{position:absolute;inset:0;width:100%;height:100%}
 .leyenda{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;align-items:center;margin-top:1rem;color:var(--gris)}
 .leyenda canvas{width:54px;height:20px;vertical-align:middle;margin-right:.6rem}
-.leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok);margin-right:.6rem}.leyenda i.falta{background:none;border:2px solid #f2b45a}
+.leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok);margin-right:.6rem}.leyenda i.falta{background:none;border:2px solid #f2b45a}.leyenda i.cuelga{border-radius:0;height:14px;width:14px;vertical-align:-2px;margin-right:.45rem;background:linear-gradient(45deg,transparent 44%,#ff8a62 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,#ff8a62 44% 56%,transparent 56%)}
 .leyenda .der{margin-left:auto;display:flex;gap:.5rem}
 .dato-tip{position:absolute;z-index:4;pointer-events:none;border-radius:16px;padding:.8rem 1rem;width:16rem;opacity:0;transition:opacity .15s;font-size:.98rem;line-height:1.35}
 .dato-tip.on{opacity:1}.dato-tip b{display:block;font-weight:580}.dato-tip span{color:var(--gris)}
@@ -97,6 +120,7 @@
 .lado>p{color:var(--gris);margin:.4rem 0 1.4rem}
 .lado dl{display:grid;grid-template-columns:auto 1fr;gap:.85rem 1.6rem;align-items:center}
 .lado dt{color:var(--gris)}.lado dd{font-weight:560;font-size:1.12rem;text-align:right}
+.recado .globo{max-width:none;color:#c9d0de}.recado .globo b{display:block;color:var(--texto);font-weight:580;font-size:1.12rem;margin-bottom:.15rem}
 .tapado{display:inline-block;height:1.05em;border-radius:6px;vertical-align:-.12em;background:repeating-linear-gradient(115deg,#2a3350 0 7px,#1b2236 7px 14px)}
 .calcula{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center}
 .control{padding:1.05rem 0;border-top:1px solid var(--filo)}

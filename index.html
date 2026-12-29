@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yo hago la fila</title>
-<meta name="description" content="Mande un audio. La IA llama a su EPS o a su banco, aguanta la música de espera y vuelve por WhatsApp con la cita.">
+<meta name="description" content="Mande un audio. La IA llama a su EPS, aguanta la música de espera y vuelve por WhatsApp con la cita.">
 <meta name="theme-color" content="#08090c">
 <meta property="og:title" content="Cuelgue. Yo hago la fila.">
 <meta property="og:description" content="Mande un audio. La IA llama, espera en la línea y vuelve con la cita.">
@@ -19,6 +19,7 @@
 <nav class="nav vidrio">
   <a class="marca" href="#arriba"><img src="img/logo.svg" alt="">Yo hago la fila</a>
   <a href="#paso-a-paso">Paso a paso</a>
+  <a href="#cuelgan">Si le cuelgan</a>
   <a href="#reglas">Reglas</a>
   <a href="#precio">Precio</a>
   <a class="boton chico" href="#demos">Ver las demos</a>
@@ -27,7 +28,7 @@
 <main id="arriba">
 <header class="capa portada ancho">
   <h1>Cuelgue.<br>Yo hago la fila.</h1>
-  <p>Mande un audio con lo que necesita. La inteligencia artificial llama a su EPS o a su banco, aguanta la música de espera y vuelve por WhatsApp con la cita.</p>
+  <p>Mande un audio con lo que necesita. La inteligencia artificial llama a su EPS, aguanta la música de espera y vuelve por WhatsApp con la cita.</p>
   <div class="acciones">
     <button class="boton" id="lanzar"><svg class="i"><use href="img/iconos.svg#play"/></svg><span>Mandar el audio de María</span></button>
     <a class="boton linea" href="#demos">Ver las demos</a>
@@ -95,13 +96,26 @@
   </ol>
 </section>
 
+<section class="bloque ancho" id="cuelgan" style="padding-top:2rem">
+  <div class="cabeza"><h2>¿Y si le cuelgan?</h2><p>Va a pasar. Hay asesores que no hablan con una IA y otros que piden al titular. La IA no discute ni se hace pasar por usted. Cambia de plan.</p></div>
+  <div class="plan">
+    <canvas id="plan" aria-hidden="true"></canvas>
+    <div class="cuelgue"><button class="oir" id="corte"><svg class="i"><use href="img/iconos.svg#play"/></svg><span>Oír cuando le cuelgan</span></button><a class="boton chico linea" href="persona.html#cuelgan">Vivirlo como María</a></div>
+    <ol>
+      <li><h3>Espera ella, habla usted</h3><p>La IA vuelve a hacer la fila. Cuando contesta una persona, le dice “ya se la paso” y le timbra a usted. María habló 1 minuto y 22 segundos en vez de esperar 29 minutos.</p><p class="suave">Si usted no contesta en 20 segundos, da las gracias, cuelga y le pregunta a qué hora puede.</p></li>
+      <li><h3>Habla ella, con su permiso firmado</h3><p>Usted firma una autorización desde el celular, una sola vez. Donde la reciben, la IA la manda al correo del asesor y sigue con el trámite.</p><p class="suave">Qué EPS la acepta por teléfono se prueba una por una en el piloto.</p></li>
+      <li><h3>Si no se pudo, queda la prueba</h3><p>Fecha, hora, minutos de espera y qué le respondieron. Con eso la IA le deja escrito el reclamo, y usted decide si lo manda.</p><p class="suave">Ese intento no se cobra.</p></li>
+    </ol>
+  </div>
+</section>
+
 <section class="bloque ancho" id="demos" style="padding-top:2rem">
-  <div class="cabeza"><h2>Dos demos para probar ya</h2><p>La primera se vive desde el celular de quien pide la cita. La segunda, desde la empresa que le regala el servicio a su gente.</p></div>
+  <div class="cabeza"><h2>Dos demos para probar ya</h2><p>En la primera usted contesta desde el celular. En la segunda ve trabajar todo un día a una empresa que cobra lo que la EPS le debe.</p></div>
   <div class="demos">
     <a class="demo" href="persona.html"><div class="vista"><canvas id="v1"></canvas><div class="reloj num" id="v1r">00:00</div><p class="pie-vista" id="v1t">Marcando a la EPS Modelo</p></div>
-      <div class="texto"><h3>Póngase en el lugar de María</h3><p>Mande el audio, oiga la llamada con voces y escoja la hora. También está la de Julián, que quiere cancelar el internet y le ofrecen un descuento.</p><span class="ir">Abrir la demo de la persona<svg class="i"><use href="img/iconos.svg#flecha"/></svg></span></div></a>
+      <div class="texto"><h3>Tres llamadas en su celular</h3><p>La cita de María, lo que pasa cuando le cuelgan a la IA y la incapacidad que Julián no ha podido cobrar. Las oye con voces y usted decide en cada una.</p><span class="ir">Abrir la demo de la persona<svg class="i"><use href="img/iconos.svg#flecha"/></svg></span></div></a>
     <a class="demo" href="empresa.html"><div class="vista"><canvas id="v2"></canvas></div>
-      <div class="texto"><h3>Un día entero en una empresa</h3><p>Una empresa de 220 personas, de 7 a 5, con todas las llamadas que su gente no tuvo que hacer. Incluye la cuenta para ver si le sale a la suya.</p><span class="ir">Abrir la demo de la empresa<svg class="i"><use href="img/iconos.svg#flecha"/></svg></span></div></a>
+      <div class="texto"><h3>Un martes cobrando incapacidades</h3><p>La empresa ya le pagó al trabajador y la EPS no le ha devuelto la plata. Nueve líneas llaman de 7 a 5 hasta que cada pago tiene fecha. Incluye la cuenta de la suya.</p><span class="ir">Abrir la demo de la empresa<svg class="i"><use href="img/iconos.svg#flecha"/></svg></span></div></a>
   </div>
 </section>
 
@@ -110,9 +124,9 @@
   <ul class="pedidos">
     <li><q>Pídale a mi mamá el cardiólogo, que no sea un lunes.</q><p>Llama a la EPS. Vuelve con fecha, sede y número de confirmación.</p></li>
     <li><q>Pregunte si ya salió la autorización de la resonancia.</q><p>Llama a la EPS. Vuelve con el estado y qué falta para que salga.</p></li>
-    <li><q>Cancele el internet y no se deje convencer.</q><p>Llama al operador. Vuelve con el número de radicado.</p></li>
-    <li><q>Averigüe por qué me cobraron dos veces la tarjeta.</q><p>Llama al banco. Si le piden una clave, corta y le avisa.</p></li>
-    <li><q>Que me manden el paz y salvo del crédito.</q><p>Llama a la entidad. Vuelve con el documento o con la fecha en que llega.</p></li>
+    <li><q>Averigüe en qué va la incapacidad de Carlos.</q><p>Llama a la EPS de parte de la empresa. Vuelve con la fecha de pago o con el papel que falta.</p></li>
+    <li><q>Pregunte si ya llegó la droga de mi papá.</q><p>Llama a la farmacia de la EPS. Vuelve con el sí o el no, y hasta cuándo la guardan.</p></li>
+    <li><q>Cámbieme la cita del martes, que ese día viajo.</q><p>Llama a la EPS. Primero consigue la nueva y después suelta la vieja.</p></li>
   </ul>
 </section>
 
@@ -125,10 +139,10 @@
 <section class="bloque ancho dos" id="reglas">
   <div><h2>Las reglas de la llamada</h2></div>
   <ol class="reglas">
-    <li><h3>Siempre dice que es una IA</h3><p>Lo dice en la primera frase, junto con el nombre de quien la autorizó.</p></li>
-    <li><h3>Nada se acepta sin usted</h3><p>Citas, descuentos, cambios de plan: primero le llega la pregunta a su celular.</p></li>
-    <li><h3>Nunca pide ni dice claves</h3><p>Si la entidad exige una clave o un código del banco, corta la llamada y le explica por qué.</p></li>
-    <li><h3>Si lo necesitan a usted, lo conecta</h3><p>Cuando el asesor pide hablar con el titular, la IA le timbra. Usted entra a la llamada cuando ya contestaron.</p></li>
+    <li><h3>Siempre dice que es una IA</h3><p>Lo dice al saludar, junto con el nombre de quien la autorizó. Nunca se hace pasar por usted.</p></li>
+    <li><h3>Nada se acepta sin usted</h3><p>Una fecha, un papel por mandar, un cambio: primero le llega la pregunta a su celular.</p></li>
+    <li><h3>No recibe claves ni códigos</h3><p>Si la entidad pide uno, la IA le timbra para que lo dé usted.</p></li>
+    <li><h3>No insiste donde le cuelgan</h3><p>Si una línea cuelga dos veces el mismo día, para. Le cuenta qué pasó y usted escoge otro camino.</p></li>
     <li><h3>La grabación es suya</h3><p>Puede oírla, guardarla como prueba o borrarla. Los datos de salud solo se usan para el trámite que usted pidió.</p></li>
   </ol>
 </section>
@@ -136,8 +150,8 @@
 <section class="bloque ancho" id="precio">
   <div class="cabeza"><h2>Se cobra cuando el trámite sale</h2><p>Precios propuestos para el piloto.</p></div>
   <div class="precios">
-    <div class="precio"><h3>Para una persona</h3><b class="num">$9.900</b><p>Por trámite logrado. Si la IA no vuelve con la cita, el radicado o la respuesta, no se cobra.</p></div>
-    <div class="precio"><h3>Para una empresa</h3><b class="num">$4.000</b><p>Por empleado al mes. La empresa ve cuántas horas recuperó, sin ver quién llamó ni para qué.</p></div>
+    <div class="precio"><h3>Para una persona</h3><b class="num">$14.900</b><p>Por trámite logrado. Si la IA no vuelve con la cita, la fecha o la respuesta, no se cobra.</p></div>
+    <div class="precio"><h3>Para una empresa</h3><b class="num">10 %</b><p>De cada incapacidad que la EPS le pague. Si la EPS no paga, no se cobra nada.</p></div>
   </div>
 </section>
 </div>
@@ -148,7 +162,7 @@
 </section>
 </main>
 
-<footer><div class="ancho"><p>Esto es una demostración. María, Julián, la EPS Modelo y Conecta Hogar son inventados, los tiempos son de ejemplo y las voces están hechas por computador. No se llama a nadie ni se guarda ningún dato.</p></div></footer>
+<footer><div class="ancho"><p>Esto es una demostración. María, Julián, Carlos, la EPS Modelo y Muebles Modelo son inventados, los tiempos son de ejemplo y las voces están hechas por computador. No se llama a nadie ni se guarda ningún dato.</p></div></footer>
 
 <aside class="vivo vidrio" id="vivo" aria-live="polite"></aside>
 <script type="module" src="js/portada.js"></script>

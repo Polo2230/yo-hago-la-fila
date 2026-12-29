@@ -33,6 +33,16 @@ export function cable(c, o) {
   c.restore()
 }
 
+// El cable partido: dos puntas que se recogen y cuelgan. k va de 0 (entero) a 1 (roto).
+export function roto(c, { x0, x1, y, k, t = 0, h = 60, radio = 12, grueso = 3 }) {
+  const m = (x0 + x1) / 2, g = k * Math.min(120, (x1 - x0) * .16), l = Math.min(110, (x1 - x0) * .2) * k, cae = k * h * (1 + Math.sin(t * 5) * .06)
+  for (const s of [-1, 1]) {
+    const p = m + s * (g + l), q = m + s * g, y1 = y + cae * (s > 0 ? .72 : 1)
+    cable(c, { x0: s < 0 ? x0 : x1, y0: y, x1: p, y1: y, radio: 0, grueso, alfa: 1 - k * .35 })
+    if (l > 6) cable(c, { x0: p, y0: y, x1: q, y1, radio: radio * k, vueltas: 7, fase: s * t * 2, grueso: Math.max(1.6, grueso * .8) })
+  }
+}
+
 export function lienzo(el) {
   const c = el.getContext('2d'), m = () => {
     const d = Math.min(devicePixelRatio || 1, 2), w = el.clientWidth, h = el.clientHeight

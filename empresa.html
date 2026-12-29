@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Demo de la empresa · Yo hago la fila</title>
-<meta name="description" content="Un día completo en una empresa de 220 personas: las llamadas que su gente no tuvo que hacer.">
+<meta name="description" content="Un martes completo de llamadas a la EPS para cobrar las incapacidades que la empresa ya le pagó a su gente.">
 <meta name="theme-color" content="#08090c">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,55 +16,60 @@
 <header class="barra ancho" style="padding-inline:0">
   <a class="marca" href="index.html" style="margin:0"><img src="img/logo.svg" alt="">Yo hago la fila</a>
   <span class="titulo">Demo de la empresa</span>
-  <div class="der"><a class="boton chico linea" href="persona.html">Demo de la persona</a></div>
+  <div class="der"><a class="boton chico linea" href="persona.html#incapacidad">Oír una llamada</a></div>
 </header>
 <main class="empresa">
-  <div class="cabeza ancho"><h1>Martes en una empresa de 220 personas</h1><p>Cada cable es un trámite de alguien del equipo. Enrollado, la IA está esperando. Tenso, ya contestaron.</p></div>
+  <div class="cabeza ancho"><h1>Un martes cobrando incapacidades</h1><p>Muebles Modelo tiene 600 personas. A estas ya les pagó la incapacidad y la EPS no le ha devuelto la plata. Cada cable es una llamada. Enrollado, la IA espera. Tenso, ya contestaron.</p></div>
   <section class="ancho"><div class="tablero vidrio">
     <dl class="cifras">
-      <div><dt>de espera que no salió de la jornada</dt><dd class="num" id="c1">0 h 00</dd></div>
-      <div><dt>trámites hechos</dt><dd class="num" id="c2">0</dd></div>
-      <div><dt>llamadas en línea</dt><dd class="num" id="c3">0</dd></div>
+      <div><dt>ya tienen fecha de pago</dt><dd class="num" id="c1">$0</dd></div>
+      <div><dt>de música que no oyó nadie de nómina</dt><dd class="num" id="c3">0 h 00</dd></div>
+      <div><dt>llamadas terminadas</dt><dd class="num" id="c2">0</dd></div>
       <div><dt>hora</dt><dd class="num" id="c4">7:00</dd></div>
     </dl>
-    <div class="dia" id="dia"><canvas id="lienzo" role="img" aria-label="Línea del día de 7 de la mañana a 5 de la tarde con las llamadas de la empresa"></canvas><div class="dato-tip vidrio" id="tip"></div></div>
-    <div class="leyenda"><span><canvas id="l1"></canvas>Esperando en la línea</span><span><canvas id="l2"></canvas>Hablando con una persona</span><span><i></i>Resuelto</span><span><i class="falta"></i>Queda pendiente</span><div class="der"><button class="boton chico linea" id="rep"><svg class="i"><use href="img/iconos.svg#repite"/></svg>Repetir el día</button></div></div>
+    <div class="dia" id="dia"><canvas id="lienzo" role="img" aria-label="Línea del día de 7 de la mañana a 5 de la tarde con las llamadas a la EPS"></canvas><div class="dato-tip vidrio" id="tip"></div></div>
+    <div class="leyenda"><span><canvas id="l1"></canvas>Esperando en la línea</span><span><canvas id="l2"></canvas>Hablando con una persona</span><span><i></i>Pago con fecha</span><span><i class="falta"></i>Falta un papel</span><span><i class="cuelga"></i>Colgaron</span><div class="der"><button class="boton chico linea" id="rep"><svg class="i"><use href="img/iconos.svg#repite"/></svg>Repetir el día</button></div></div>
   </div></section>
 
   <section class="bloque ancho">
-    <div class="cabeza" style="margin-top:0"><h2>La empresa paga y no se entera de nada privado</h2><p>El mismo trámite, visto desde los dos lados. Lo de salud solo lo ve quien lo pidió.</p></div>
+    <div class="cabeza" style="margin-top:0"><h2>La llamada es por la plata, no por la enfermedad</h2><p>La IA pregunta el valor, el estado y la fecha. El diagnóstico no se pide, no se dice y no se guarda.</p></div>
     <div class="lados">
-      <div class="lado"><h3>Lo que ve la empresa</h3><p>Trámite 14 del martes</p><dl><dt>Quién</dt><dd><span class="tapado" style="width:9rem"></span></dd><dt>Entidad</dt><dd><span class="tapado" style="width:7rem"></span></dd><dt>Motivo</dt><dd><span class="tapado" style="width:10.5rem"></span></dd><dt>Tiempo recuperado</dt><dd class="num">37 min</dd><dt>Resultado</dt><dd>Resuelto</dd></dl></div>
-      <div class="lado" style="border-color:#6d8bff59;background:linear-gradient(180deg,#141c34,#0d1017)"><h3>Lo que ve María en su celular</h3><p>Su cita del martes</p><dl><dt>Quién</dt><dd>María Restrepo</dd><dt>Entidad</dt><dd>EPS Modelo</dd><dt>Motivo</dt><dd>Cita con dermatología</dd><dt>Tiempo recuperado</dt><dd class="num">37 min</dd><dt>Resultado</dt><dd class="num">Jueves 14, 10:20 a. m.</dd></dl></div>
+      <div class="lado" style="border-color:#6d8bff59;background:linear-gradient(180deg,#141c34,#0d1017)"><h3>Lo que le llega a Julián a las 5:00 p. m.</h3><p>Un mensaje, con lo que él tiene que hacer mañana</p><div class="recado" id="recado"></div></div>
+      <div class="lado"><h3>Lo que queda en cada cobro</h3><p>El de Carlos Ruiz, incapacitado en octubre</p><dl><dt>Días</dt><dd class="num">12</dd><dt>Valor aprobado</dt><dd class="num">$800.000</dd><dt>Radicado</dt><dd class="num">880231</dd><dt>La EPS paga</dt><dd>Viernes 22 de enero</dd><dt>Respondió</dt><dd>Paola, 9:14 a. m.</dd><dt>Grabación</dt><dd class="num">3 min 6 s</dd><dt>Si la plata no entra ese día</dt><dd>La IA vuelve a llamar</dd><dt>Diagnóstico</dt><dd><span class="tapado" style="width:9rem" role="img" aria-label="No se pide"></span></dd></dl></div>
     </div>
   </section>
 
+  <section class="bloque ancho" style="padding-top:0">
+    <div class="dato num">3 años</div>
+    <p>tiene la empresa para pedirle a la EPS lo que le pagó al trabajador por una incapacidad. Después de eso, pierde el derecho a cobrarlo.</p>
+    <p class="fuente">Ley 1438 de 2011, artículo 28. Se cuentan desde que la empresa le pagó al trabajador. Lo explica este <a href="https://normograma.supersalud.gov.co/compilacion/docs/concepto_minsaludps_0342661_2023.htm">concepto del Ministerio de Salud</a>.</p>
+  </section>
+
   <section class="bloque ancho" id="cuenta" style="padding-top:0">
-    <div class="cabeza" style="margin-top:0"><h2>Haga la cuenta con su empresa</h2><p>Los valores de arranque son un ejemplo. Muévalos hasta que se parezcan a su gente.</p></div>
+    <div class="cabeza" style="margin-top:0"><h2>Haga la cuenta con lo que le deben</h2><p>Los valores de arranque son un ejemplo. Muévalos hasta que se parezcan a su empresa.</p></div>
     <div class="calcula">
       <div id="controles">
-        <div class="control"><label for="e">Empleados<output></output></label><input type="range" id="e" min="10" max="1000" step="10" value="220"></div>
-        <div class="control"><label for="t">Llamadas de trámites por persona al mes<output></output></label><input type="range" id="t" min="0.5" max="6" step="0.5" value="2"></div>
-        <div class="control"><label for="m">Minutos de espera por llamada<output></output></label><input type="range" id="m" min="5" max="90" step="5" value="30"></div>
-        <div class="control"><label for="j">Parte que cae en horario de trabajo<output></output></label><input type="range" id="j" min="10" max="100" step="5" value="60"></div>
-        <div class="control"><label for="h">Lo que cuesta una hora de trabajo<output></output></label><input type="range" id="h" min="8000" max="60000" step="1000" value="14000"></div>
+        <div class="control"><label for="n">Incapacidades sin pagar<output></output></label><input type="range" id="n" min="5" max="400" step="5" value="40"></div>
+        <div class="control"><label for="v">Lo que vale cada una, en promedio<output></output></label><input type="range" id="v" min="100000" max="3000000" step="50000" value="450000"></div>
+        <div class="control"><label for="p">Parte que la EPS termina pagando<output></output></label><input type="range" id="p" min="10" max="100" step="5" value="70"></div>
+        <div class="control"><label for="t">Horas de teléfono por cada una<output></output></label><input type="range" id="t" min="0.5" max="6" step="0.5" value="2"></div>
       </div>
-      <div class="saldo" aria-live="polite"><b class="num" id="s1"></b><p id="s2"></p><ul><li><span>Horas que vuelven a la jornada</span><span class="num" id="s3"></span></li><li><span>Lo que valen esas horas</span><span class="num" id="s4"></span></li><li><span>Yo hago la fila, a $4.000 por empleado</span><span class="num" id="s5"></span></li></ul></div>
+      <div class="saldo" aria-live="polite"><b class="num" id="s1"></b><p>es lo que le queda a la empresa, después de pagar el servicio.</p><ul><li><span>Lo que hoy le deben</span><span class="num" id="s2"></span></li><li><span>Lo que la EPS paga en esta cuenta</span><span class="num" id="s3"></span></li><li><span>Yo hago la fila, 10 % de lo pagado</span><span class="num" id="s4"></span></li><li><span>Teléfono que nómina no hace</span><span class="num" id="s5"></span></li></ul></div>
     </div>
   </section>
 
   <section class="bloque ancho" style="padding-top:0">
     <div class="cabeza" style="margin-top:0"><h2>Así arranca un piloto</h2></div>
     <ol class="arranque">
-      <li><time>Semana 1</time><h3>Se escoge un grupo</h3><p>Entre 20 y 50 personas y las tres entidades a las que más llaman.</p></li>
-      <li><time>Semana 2</time><h3>Cada quien da su permiso</h3><p>Reciben un mensaje, leen qué se va a hacer con sus datos y dicen sí o no. La empresa no ve quién dijo que no.</p></li>
-      <li><time>Semanas 3 a 6</time><h3>La IA hace las filas</h3><p>Una persona del equipo revisa las llamadas que no salieron y corrige el camino.</p></li>
-      <li><time>Semana 7</time><h3>Se decide con números</h3><p>Horas recuperadas, trámites resueltos y los que no se pudieron hacer, con el motivo.</p></li>
+      <li><time>Semana 1</time><h3>Se juntan los cobros</h3><p>Nómina pasa la lista: trabajador, días, radicado y EPS. Sin diagnósticos.</p></li>
+      <li><time>Semana 2</time><h3>La empresa da el permiso</h3><p>Autoriza por escrito a la IA para llamar en su nombre y escoge las dos EPS que más le deben.</p></li>
+      <li><time>Semanas 3 a 6</time><h3>La IA hace las filas</h3><p>Se mide cuántas veces cuelgan, cuánto cuesta cada llamada y qué EPS atiende sin poner problema.</p></li>
+      <li><time>Semana 7</time><h3>Se decide con números</h3><p>Plata que entró, plata con fecha y la que no se pudo cobrar, con el motivo.</p></li>
     </ol>
-    <div class="acciones" style="margin-top:3.5rem"><a class="boton" href="persona.html">Oír una de esas llamadas</a><a class="boton linea" href="index.html">Volver al inicio</a></div>
+    <div class="acciones" style="margin-top:3.5rem"><a class="boton" href="persona.html#incapacidad">Oír la llamada de Julián</a><a class="boton linea" href="index.html">Volver al inicio</a></div>
   </section>
 </main>
-<footer><div class="ancho"><p>Datos de ejemplo. La empresa, las personas y las llamadas de este tablero son inventadas y no se guarda nada de lo que usted mueva.</p></div></footer>
+<footer><div class="ancho"><p>Datos de ejemplo. La empresa, las personas, los valores y las llamadas de este tablero son inventados y no se guarda nada de lo que usted mueva.</p></div></footer>
 </div>
 <script type="module" src="js/empresa.js"></script>
 </body></html>

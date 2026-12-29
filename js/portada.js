@@ -41,6 +41,22 @@ function pintaHilo(t = 0) {
   $$('.paso').forEach(p => { if (p.classList.contains('larga')) return; const y = p.getBoundingClientRect().top - base + p.offsetHeight / 2; hilo.c.beginPath(); hilo.c.arc(x, y, 7, 0, 7); hilo.c.fillStyle = '#08090c'; hilo.c.fill(); hilo.c.lineWidth = 2.4; hilo.c.strokeStyle = '#c4d1ff'; hilo.c.stroke() })
 }
 
+/* el cable se suelta cuando cuelgan y se vuelve a conectar en otro plan */
+const plan = lienzo($('#plan')), planes = $$('.plan li'), punta = { x: -1, y: 0, u: 0, v: 0 }; let cual = 0, suelto = false, encima = -1, tp = 0
+function pintaPlan(t = 0) {
+  const [w, h] = plan.m(), o = $('#plan').getBoundingClientRect(), chico = w < 860, dt = quieto || !tp ? .05 : Math.min(.05, t - tp); tp = t
+  const js = planes.map(l => { const a = $('h3', l).getBoundingClientRect(), b = l.getBoundingClientRect(); return [b.left - o.left + 11, a.top - o.top + 15] })
+  if (encima < 0) { const m = innerHeight * .4; cual = js.reduce((q, [, y], i) => Math.abs(y + o.top - m) < Math.abs(js[q][1] + o.top - m) ? i : q, 0) }
+  const i = encima < 0 ? cual : encima, [jx, jy] = js[i], bx = suelto ? (chico ? jx + 26 : jx * .62) : jx - (chico ? 0 : 9), by = suelto ? (chico ? Math.max(26, js[0][1] * .5) : h * .9) : jy - (chico ? 9 : 0)
+  if (punta.x < 0 || quieto) Object.assign(punta, { x: bx, y: by, u: 0, v: 0 })
+  for (let n = 0; n < 4; n++) { const d = dt / 4, K = suelto ? 60 : 110, F = suelto ? 5 : 13; punta.u += ((bx - punta.x) * K - punta.u * F) * d; punta.v += ((by - punta.y) * K - punta.v * F) * d; punta.x += punta.u * d; punta.y += punta.v * d }
+  planes.forEach((l, k) => l.classList.toggle('on', !suelto && k === i))
+  const x0 = chico ? js[0][0] : -30, y0 = chico ? -20 : h * .46, L = Math.hypot(punta.x - x0, punta.y - y0)
+  cable(plan.c, { x0, y0, x1: punta.x, y1: punta.y, radio: chico ? 7 : 17, vueltas: chico ? Math.max(3, Math.round(js[i][1] / 11)) : 24, fase: -t * 1.4, grueso: chico ? 2 : 3.4 })
+  js.forEach(([x, y], k) => { const a = !suelto && k === i && Math.hypot(punta.x - bx, punta.y - by) < 14; plan.c.beginPath(); plan.c.arc(x, y, 8, 0, 7); plan.c.fillStyle = a ? '#c4d1ff' : '#08090c'; plan.c.fill(); plan.c.lineWidth = 2; plan.c.strokeStyle = a ? '#c4d1ff' : '#5a6684'; plan.c.stroke() })
+}
+planes.forEach((l, i) => { l.onpointerenter = e => { if (e.pointerType === 'mouse') encima = i }; l.onpointerleave = () => { encima = -1 } })
+
 /* vistas de las demos */
 const v1 = lienzo($('#v1')), v2 = lienzo($('#v2'))
 function pintaV1(t) {
@@ -60,12 +76,13 @@ function pintaV2(t) {
     const y = 34 + p * (j + .5), a = pad + x * W, b = pad + Math.min(x + e, ahora) * W, d = pad + Math.min(x + e + c, ahora) * W
     cable(v2.c, { x0: a, y0: y, x1: b, y1: y, radio: p * .27, vueltas: Math.max(1, Math.round((b - a) / 7)), fase: ahora < x + e ? -t * 4 : 0, grueso: 1.7 })
     if (d > b) cable(v2.c, { x0: b, y0: y, x1: d, y1: y, radio: 0, grueso: 2, onda: ahora < x + e + c ? 3 : 0, t })
+    if (ahora >= x + e + c) { const q = x * 97 % 1, k = v2.c, u = d + 7; k.beginPath(); k.lineWidth = 1.8; k.lineCap = 'round'; if (q < .2) { k.moveTo(u - 3, y - 3); k.lineTo(u + 3, y + 3); k.moveTo(u + 3, y - 3); k.lineTo(u - 3, y + 3); k.strokeStyle = '#ff8a62'; k.stroke() } else { k.arc(u, y, 3, 0, 7); if (q < .4) { k.strokeStyle = '#f2b45a'; k.stroke() } else { k.fillStyle = '#6fe0b0'; k.fill() } } }
   }))
   v2.c.fillStyle = '#c4d1ff55'; v2.c.fillRect(pad + Math.min(1, ahora) * W, 18, 1, h - 36)
 }
 
 /* dibuja solo lo que se ve */
-const dibujos = [['#reparto', pintaReparto], ['#hilo', pintaHilo], ['#v1', pintaV1], ['#v2', pintaV2]], vistos = new Set()
+const dibujos = [['#reparto', pintaReparto], ['#hilo', pintaHilo], ['#plan', pintaPlan], ['#v1', pintaV1], ['#v2', pintaV2]], vistos = new Set()
 const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vistos.add(e.target.id) : vistos.delete(e.target.id)); if (quieto) pinta(6000) })
 dibujos.forEach(([s]) => io.observe($(s)))
 function pinta(n) { for (const [s, f] of dibujos) if (vistos.has(s.slice(1))) f(n / 1000); if (vivoLinea) pintaVivo(n / 1000); if (!quieto) requestAnimationFrame(pinta) }
@@ -85,6 +102,11 @@ async function oye(btn, son, seg, avanza) {
   calla = () => { clearInterval(id); corta(); usa(btn, 'play'); bs.forEach(b => b.classList.remove('ya')); calla = null; if (linea) Sonido.volumen(linea.sonido ? 1 : 0) }; calla.btn = btn
 }
 $$('[data-nota]').forEach(n => { arma(n); $('button', n).onclick = e => oye(e.currentTarget, n.dataset.nota, +n.dataset.seg, n) })
+const corte = $('#corte'); let relojes = []
+corte.onclick = () => {
+  const para = calla?.btn === corte; relojes.forEach(clearTimeout); suelto = false; oye(corte, 'cuelgan', 6.8)
+  if (!para) relojes = [setTimeout(() => { suelto = true; if (quieto) pinta(6000) }, 4150), setTimeout(() => { suelto = false; if (quieto) pinta(6000) }, 6900)]
+}
 $$('[data-son]').forEach(b => b.onclick = () => oye(b, b.dataset.son, +b.dataset.max || 10))
 
 /* la llamada corre mientras la persona lee */

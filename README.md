@@ -1,12 +1,12 @@
 # Yo hago la fila
 
-Demostración de un servicio: usted manda un audio, la IA llama a su EPS o a su banco, espera en la línea y vuelve con la cita.
+Demostración de un servicio: usted manda un audio, la IA llama a su EPS, espera en la línea y vuelve con la cita. A una empresa le cobra las incapacidades que la EPS no le ha pagado.
 
 - `index.html`: el servicio y el paso a paso.
-- `persona.html`: demo 1, la llamada completa con voces.
-- `empresa.html`: demo 2, un día en una empresa de 220 personas y la cuenta para la suya.
+- `persona.html`: demo 1, tres llamadas con voces: `#cita`, `#cuelgan` (le cuelgan a la IA y vuelve a llamar) e `#incapacidad` (una empresa cobra).
+- `empresa.html`: demo 2, un martes de una empresa cobrando incapacidades y la cuenta para la suya.
 
-Es un sitio estático: no llama a nadie, no guarda datos y no necesita servidor. Las personas, la EPS, el operador y los tiempos son inventados.
+Es un sitio estático: no llama a nadie, no guarda datos y no necesita servidor. Las personas, la empresa, la EPS, los valores y los tiempos son inventados.
 
 ## Para verlo en el computador
 
